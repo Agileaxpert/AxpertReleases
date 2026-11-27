@@ -1,0 +1,3 @@
+TKT-1626 -BDF- In IView, when the user exports a report to Excel, the decimal values in the downloaded file are not displayed as per the values shown in the front-end report 
+
+TKT-1646 -OrbitNext- Periodic notifications are not triggering as per the configured schedule. The expected notifications are not being delivered at the specified intervals.
