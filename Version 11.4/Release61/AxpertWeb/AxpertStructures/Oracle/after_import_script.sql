@@ -4482,7 +4482,7 @@ function getParentWindowValue(propName) {
 
 </body></html>
 ')
-);
+)
 >>
 
 
@@ -5915,7 +5915,7 @@ body {
 
 
 ')
-);
+)
 >>
 
 <<
