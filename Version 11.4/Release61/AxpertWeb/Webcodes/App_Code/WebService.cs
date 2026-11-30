@@ -7544,6 +7544,116 @@ namespace ASB
             returnObject["mobbg"] = mobBgPath;
             return returnObject.ToString();
         }
+        
+        [WebMethod(EnableSession = true)]
+        public string GetProjectAppLogo(string jsonData)
+        {
+            JObject returnObject = new JObject();
+            string logoPath = string.Empty;
+            string webBgPath = string.Empty;
+            string mobBgPath = string.Empty;
+            Constants.GetProjectAppLogoRequest request = null;
+            try
+            {
+                JsonSerializerSettings settings = new JsonSerializerSettings();
+                settings.MissingMemberHandling = MissingMemberHandling.Error;
+                request = JsonConvert.DeserializeObject<Constants.GetProjectAppLogoRequest>(jsonData, settings);
+            }
+            catch (Exception)
+            {
+                throw new SecurityException("Invalid request.");
+            }
+            if (request == null || string.IsNullOrWhiteSpace(request.projName))
+            {
+                throw new HttpException(400, "Project name is required.");
+            }
+            string projName = request.projName.Trim();
+            if (!Regex.IsMatch(projName, @"^[A-Za-z0-9_]+$"))
+            {
+                throw new HttpException(400, "Invalid project name.");
+            }
+            try
+            {
+                string logoDir = "~/" + projName;
+                string dirPath = HttpContext.Current.Server.MapPath(logoDir);
+                if (!Directory.Exists(dirPath))
+                {
+                    throw new HttpException(404, "Project not found.");
+                }
+                DirectoryInfo dir = new DirectoryInfo(dirPath);
+                FileInfo[] logos = dir.GetFiles("axAppLogo.*");
+                if (logos.Length > 0)
+                {
+                    logoPath = "../" + projName + "/" + logos[0].Name;
+                }
+                FileInfo[] webBgs = dir.GetFiles("axAppWebBG.*");
+                if (webBgs.Length > 0)
+                {
+                    webBgPath = "../" + projName + "/" + webBgs[0].Name;
+                }
+                FileInfo[] mobBgs = dir.GetFiles("axAppMobBG.*");
+                if (mobBgs.Length > 0)
+                {
+                    mobBgPath = "../" + projName + "/" + mobBgs[0].Name;
+                }
+            }
+            catch (HttpException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                LogFile.Log logObj = new LogFile.Log();
+                string sessionId = string.Empty;
+                if (HttpContext.Current != null && HttpContext.Current.Session != null)
+                {
+                    sessionId = HttpContext.Current.Session.SessionID;
+                }
+                logObj.CreateLog(ex.ToString(), sessionId, "GetProjectAppLogo", "");
+                throw new HttpException(500, "Internal Server Error.");
+            }
+            returnObject["logo"] = logoPath;
+            returnObject["webbg"] = webBgPath;
+            returnObject["mobbg"] = mobBgPath;
+            return returnObject.ToString();
+        }
+        [WebMethod(EnableSession = true)]
+        public string GetProjectCustomAssets(string projName)
+        {
+            string[] assetNames =
+            {
+                "customGlobalStyles.css",
+                "customIviewNewUi.css",
+                "customTstructNewUi.css",
+                "customCard.js",
+                "customAxpertUI.css",
+                "customCompressedTstructUI.css"
+            };
+            JObject assets = new JObject();
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(projName) || projName == "." || projName == ".." || Path.GetFileName(projName) != projName)
+                {
+                    return assets.ToString();
+                }
+
+                string projectPath = HttpContext.Current.Server.MapPath("~/" + projName);
+                foreach (string assetName in assetNames)
+                {
+                    assets[assetName] = File.Exists(Path.Combine(projectPath, assetName));
+                }
+            }
+            catch (Exception)
+            {
+                foreach (string assetName in assetNames)
+                {
+                    assets[assetName] = false;
+                }
+            }
+
+            return assets.ToString();
+        }
 
         [WebMethod(EnableSession = true)]
         public string NotifyHybridForWeightScale(string guId)
