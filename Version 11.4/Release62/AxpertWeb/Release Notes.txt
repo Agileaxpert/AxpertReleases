@@ -117,7 +117,7 @@ f. Validate the data before importing.
 g. Import the data and refresh the status to see pending, submitted, error, failed, and uploaded row counts.
 h. Choose the API used for importing: Select 'Use prior version of API' to import using the AXPUT call. Clear the checkbox to import using the ASB REST call.
 This option determines which API processes the import.
-Note: Before applying the latest patch using AxInstaller, delete the existing Data_Ingestor.html file created in the server project folder as part of the previous patch
+Note: Before applying this patch, check whether the Data_Ingestor.html file exists in the project folder on the server. If it exists, delete the file and then apply the patch using AxInstaller
 
 AxpertStudio:
 -------------
