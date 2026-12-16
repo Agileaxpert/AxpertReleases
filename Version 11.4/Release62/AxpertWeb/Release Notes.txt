@@ -106,6 +106,19 @@ Property value: true / false ( by default true)
 Form/Report :
 User Role: All / Single role
 
+TSK-0938 -- Data Ingestion: Updated Import Experience.
+The old 'Import Data' page has been replaced with a new 'Data Ingestion' page.
+a. Upload an Excel file and preview its data on the page.
+b. Choose or create an import job, or delete a job you no longer need.
+c. Work with multiple worksheets using the tabs.
+d. Map spreadsheet columns to the appropriate T-Struct fields, DCs, and key fields.
+e. Save your mappings to reuse them later.
+f. Validate the data before importing.
+g. Import the data and refresh the status to see pending, submitted, error, failed, and uploaded row counts.
+h. Choose the API used for importing: Select 'Use prior version of API' to import using the AXPUT call. Clear the checkbox to import using the ASB REST call.
+This option determines which API processes the import.
+Note: Before applying the latest patch using AxInstaller, delete the existing Data_Ingestor.html file created in the server project folder as part of the previous patch
+
 AxpertStudio:
 -------------
 TKT-1739 -BDF- Issue Description: Excel Import Action Not Working After Migration to Axpert Studio.
