@@ -1,9 +1,9 @@
 <<
-delete from sect2 where htmlsectionsid =7640990000000
+delete from sect2 where htmlsectionsid =7626330000009
 >>
 
 <<
-delete from sect4 where htmlsectionsid =7640990000000
+delete from sect4 where htmlsectionsid =7626330000009
 >>
 
 <<
