@@ -13,6 +13,19 @@ TSK-1012 -- Enhancement: The following enhancements have been implemented in Cus
  Example: Existing targetUrl: targetUrl: "/aspx/htmlPages.aspx?load=1769495894219&hdnbElapsTime=0"
           New targetUrl:  targetUrl: "/aspx/htmlPages.aspx?loadcaption=mrp&hdnbElapsTime=0"
 
+TSK-0938 -- Data Ingestion: Updated Import Experience.
+The old 'Import Data' page has been replaced with a new 'Data Ingestion' page.
+a. Upload an Excel file and preview its data on the page.
+b. Choose or create an import job, or delete a job you no longer need.
+c. Work with multiple worksheets using the tabs.
+d. Map spreadsheet columns to the appropriate T-Struct fields, DCs, and key fields.
+e. Save your mappings to reuse them later.
+f. Validate the data before importing.
+g. Import the data and refresh the status to see pending, submitted, error, failed, and uploaded row counts.
+h. Choose the API used for importing: Select 'Use prior version of API' to import using the AXPUT call. Clear the checkbox to import using the ASB REST call.
+This option determines which API processes the import.
+Note: Before applying this patch, check whether the Data_Ingestor.html file exists in the project folder on the server. If it exists, delete the file and then apply the patch using AxInstaller
+
 TKT-1752 -BESCOM- Username & Password inputs in a single page.
 
 TKT-1648 -JF&I- Reports Not Loading in the System
@@ -105,19 +118,6 @@ Property Code: General
 Property value: true / false ( by default true)
 Form/Report :
 User Role: All / Single role
-
-TSK-0938 -- Data Ingestion: Updated Import Experience.
-The old 'Import Data' page has been replaced with a new 'Data Ingestion' page.
-a. Upload an Excel file and preview its data on the page.
-b. Choose or create an import job, or delete a job you no longer need.
-c. Work with multiple worksheets using the tabs.
-d. Map spreadsheet columns to the appropriate T-Struct fields, DCs, and key fields.
-e. Save your mappings to reuse them later.
-f. Validate the data before importing.
-g. Import the data and refresh the status to see pending, submitted, error, failed, and uploaded row counts.
-h. Choose the API used for importing: Select 'Use prior version of API' to import using the AXPUT call. Clear the checkbox to import using the ASB REST call.
-This option determines which API processes the import.
-Note: Before applying this patch, check whether the Data_Ingestor.html file exists in the project folder on the server. If it exists, delete the file and then apply the patch using AxInstaller
 
 AxpertStudio:
 -------------
